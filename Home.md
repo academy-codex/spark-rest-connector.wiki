@@ -1,6 +1,6 @@
-# Rest API as a Data Source
+## Rest API as a Data Source
 
-- The module shared here can be used as a library to leverage the power of Apache Spark processing for data streamed over a REST API. The user can call one or more REST API in a distributed manner for different set of API parameters (for example, query parameters). The result of the API response is returned to the user as a Spark DataFrame.
+The module shared here can be used as a library to leverage the power of Apache Spark processing for data streamed over a REST API. The user can call one or more REST API in a distributed manner for different set of API parameters (for example, query parameters). The result of the API response is returned to the user as a Spark DataFrame.
 
 ## Requirements
 
