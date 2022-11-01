@@ -1,3 +1,14 @@
+# Rest API as a Data Source
+
+- The module shared here can be used as a library to leverage the power of Apache Spark processing for data streamed over a REST API. The user can call one or more REST API in a distributed manner for different set of API parameters (for example, query parameters). The result of the API response is returned to the user as a Spark DataFrame.
+
+## Requirements
+
+This library requires Spark 2.2+.
+
+## HTTP Client Used
+
+This library leverages[scalaj_http](https://github.com/scalaj/scalaj-http) package.
 
 ## Features
 This library allows multiple calls, in parallel, to a target REST based micro service for a set of different input parameters. These parameters can be passed as a Temporary Spark Table where the column names of the table should be same as the keys of the target API. Each row in the table, and corresponding combination of parameter values, will be used to make one API call. The result from the multiple calls to the API is returned as a Spark DataFrameof with the schema structure matching that of the target API's response.
