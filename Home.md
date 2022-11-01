@@ -31,3 +31,58 @@ This library supports several options for calling the target REST service:
 ## Typical Structure of the Dataframe returned by Rest Data Source
 
 The dataframe created by this REST Data Source will return a set of Rows of the same Structure. The Structure will contain the input fields that were used for the API call as well as the returned output under a new column named 'output'. Whatever gets returned in 'output' is specific to the target REST API. It's structure can be easily obtained by printSchema method of Dataframe.
+
+## Scala API Example
+
+Imagine we have a Person API, that returns a person JSON:
+
+URL: http://sample.url.com/person
+{
+“Name”: “Sample Name”,
+“Age”: 26,
+“AdditionalInfo”: {
+   “Address”: “Sample Address”,
+   “Phone”: +9199999XXXXX,
+   “Country”: “Sample Country”
+}
+
+```scala
+// Create the target url string for REST API for reading the data
+val sampleUri = "https://sample.url.com"
+
+///Say we need to call the API for 2 sets of input parameters for different values of 'name' and 'country'. Assume they can be supplied as query parameters to the API.
+
+val sampleReq1 = ("Name1", "Country1")
+val sampleReq2 = ("Name2", "Country2")
+
+// Now we create a RDD using these input parameter values
+
+val sampleReqRdd = sc.parallelize(Seq(sampleReq1, sampleReq2))
+
+// Next we need to create the DataFrame specifying specific column names that match the field names we wish to filter on
+val queryParam1 = "Name"
+val queryParam2 = "Country"
+
+val restDataDf = sampleReqRdd.toDF(queryParam1, queryParam2)
+
+// And we create a temporary table now using the restDataDf
+restDataDf.createOrReplaceTempView("restParamsData")
+
+// Now we create the parameter map to pass to the REST Data Source.
+
+val parmg = Map("url" -> sampleUri, "method" -> "GET", input -> “restPatamsData”,"readTimeout" -> "10000", "connectionTimeout" -> "2000", "partitions" -> "10")
+
+// Now we create the Dataframe which contains the result from the call to the Sample API for the 2 different input data points
+val restDf = spark.read.format("org.apache.spark.rest.RestDataSource").options(parmg).load()
+
+// We inspect the structure of the results returned. For REST data source it would return the result in array.
+restDf.printSchema 
+
+// Now we are ready to apply SQL or any other processing on the results
+
+restDf.createOrReplaceTempView("restData")
+
+spark.sql("select Name, Country from restData").show()
+
+
+```
