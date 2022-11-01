@@ -8,7 +8,7 @@ This library requires Spark 2.2+.
 
 ## HTTP Client Used
 
-This library leverages[scalaj_http](https://github.com/scalaj/scalaj-http) package.
+This library leverages [scalaj_http](https://github.com/scalaj/scalaj-http) package.
 
 ## Features
 This library allows multiple calls, in parallel, to a target REST based micro service for a set of different input parameters. These parameters can be passed as a Temporary Spark Table where the column names of the table should be same as the keys of the target API. Each row in the table, and corresponding combination of parameter values, will be used to make one API call. The result from the multiple calls to the API is returned as a Spark DataFrameof with the schema structure matching that of the target API's response.
